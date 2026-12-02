@@ -5,14 +5,17 @@ import numpy as np
 import geopandas as gpd
 import matplotlib.dates as mdates
 
-catchment = pd.read_csv('C:/Users/maxim/OneDrive/Documents/4. Master_Bern/Mountain_Hydrology/2109/2109/2109_daily_data_Q_P_T_ET_PET_SWE.csv')
-glacier_mass = pd.read_csv('C:/Users/maxim/OneDrive/Documents/4. Master_Bern/Mountain_Hydrology/2109/2109/2109_annual_data_glaciermass_landcovertypes.csv')
+#catchment = pd.read_csv('C:/Users/maxim/OneDrive/Documents/4. Master_Bern/Mountain_Hydrology/2109/2109/2109_daily_data_Q_P_T_ET_PET_SWE.csv')
+#glacier_mass = pd.read_csv('C:/Users/maxim/OneDrive/Documents/4. Master_Bern/Mountain_Hydrology/2109/2109/2109_annual_data_glaciermass_landcovertypes.csv')
+glacier_mass = pd.read_csv('Data/2109_annual_data_glaciermass_landcovertypes.csv')
+catchment = pd.read_csv('Data/2109_daily_data_Q_P_T_ET_PET_SWE.csv')
 
 catchment_situation = gpd.read_file('C:/Users/maxim/OneDrive/Documents/4. Master_Bern/Mountain_Hydrology/2109/2109/2109_catchment_shapefile.shp')
 area_m2 = catchment_situation.geometry.area.iloc[0]
 print(f"Catchment area: {area_m2 / 1_000_000:.2f} km²")
 
 catchment.columns
+print(glacier_mass.head())
 
 #%% data preparation
 catchment['date'] = pd.to_datetime(catchment['date'])
